@@ -1,0 +1,86 @@
+# Taskrouter V1 Task Queue Statistics
+
+```ts
+const taskrouterV1TaskQueueStatisticsApi = new TaskrouterV1TaskQueueStatisticsApi(client);
+```
+
+## Class Name
+
+`TaskrouterV1TaskQueueStatisticsApi`
+
+
+# Fetch Task Queue Statistics
+
+```ts
+async fetchTaskQueueStatistics(
+  workspaceSid: string,
+  taskQueueSid: string,
+  endDate?: string,
+  minutes?: number,
+  startDate?: string,
+  taskChannel?: string,
+  splitByWaitTime?: string,
+  requestOptions?: RequestOptions
+): Promise<ApiResponse<TaskQueueStatistics>>
+```
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `workspaceSid` | `string` | Template, Required | The SID of the Workspace with the TaskQueue to fetch.<br><br>**Constraints**: *Minimum Length*: `34`, *Maximum Length*: `34`, *Pattern*: `^WS[0-9a-fA-F]{32}$` |
+| `taskQueueSid` | `string` | Template, Required | The SID of the TaskQueue for which to fetch statistics.<br><br>**Constraints**: *Minimum Length*: `34`, *Maximum Length*: `34`, *Pattern*: `^WQ[0-9a-fA-F]{32}$` |
+| `endDate` | `string \| undefined` | Query, Optional | Only calculate statistics from this date and time and earlier, specified in GMT as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time. |
+| `minutes` | `number \| undefined` | Query, Optional | Only calculate statistics since this many minutes in the past. The default is 15 minutes. |
+| `startDate` | `string \| undefined` | Query, Optional | Only calculate statistics from this date and time and later, specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. |
+| `taskChannel` | `string \| undefined` | Query, Optional | Only calculate real-time and cumulative statistics for the specified TaskChannel. Can be the TaskChannel's SID or its `unique_name`, such as `voice`, `sms`, or `default`. |
+| `splitByWaitTime` | `string \| undefined` | Query, Optional | A comma separated list of values that describes the thresholds, in seconds, to calculate statistics on. For each threshold specified, the number of Tasks canceled and reservations accepted above and below the specified thresholds in seconds are computed. |
+| `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
+
+## Response Type
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`TaskQueueStatistics`](../../doc/models/task-queue-statistics.md).
+
+## Example Usage
+
+```ts
+const workspaceSid = 'WorkspaceSid0';
+
+const taskQueueSid = 'TaskQueueSid8';
+
+const endDate = '01/02/2008 00:00:00';
+
+const minutes = 1;
+
+const startDate = '01/02/2008 00:00:00';
+
+try {
+  const response = await taskrouterV1TaskQueueStatisticsApi.fetchTaskQueueStatistics(
+    workspaceSid,
+    taskQueueSid,
+    endDate,
+    minutes,
+    startDate
+  );
+
+  // Extracting fully parsed response body.
+  console.log(response.result);
+
+  // Extracting response status code.
+  console.log(response.statusCode);
+  // Extracting response headers.
+  console.log(response.headers);
+  // Extracting response body of type `string | Stream`
+  console.log(response.body);
+} catch (error) {
+  if (error instanceof ApiError) {
+    // Extracting response error status code.
+    console.log(error.statusCode);
+    // Extracting response error headers.
+    console.log(error.headers);
+    // Extracting response error body of type `string | Stream`.
+    console.log(error.body);
+  }
+}
+```
+
